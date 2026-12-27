@@ -655,7 +655,7 @@ function draw(){
   const r=run,t=r.animation;
   drawSurface();
   if(r.phase==='launch'){drawLaunch(t);return}
-  if(r.phase==='landing'){
+  if(r.phase==='landing'||r.landed){
     const a=smooth(t/2.3),down=smooth((t-2.3)/1.5);
     ship((r.startX+(.72-r.startX)*a)*W,(r.startY+(.47-r.startY)*a+.32*down)*H,H*.00165,clock,t<3.7);
     if(t>3.1&&t<4.4)for(let i=0;i<32;i++){
@@ -1022,6 +1022,9 @@ $('skip').onclick=skipScene;
 function finish(success,reason){
   const r=run;if(r.phase==='over')return;
   keys.clear();endDrag();
+  // Hold the final landing pose on the results screen, including after Skip.
+  r.landed=success;
+  if(success)r.animation=4.5;
   r.phase='over';$('hud').hidden=true;
   if(success)profile.cleared|=1<<(r.level-1);
   const completed=flightCount()===4;
